@@ -1,0 +1,65 @@
+<xml>
+	<section unless="HXJAVASCRIPT_BUILD_INCLUDED">
+		<set name="HXJAVASCRIPT_BUILD_INCLUDED" value="1" />
+
+		<files id="haxe">
+			<compilerflag value="-I${this_dir}/include" />
+		</files>
+
+		<files id="quickjs" dir="${this_dir}" c_standard="11">
+			<compilerflag value="-I${this_dir}/lib/quickjs" />
+			<compilerflag value="-D_GNU_SOURCE" />
+			<compilerflag value="-DNDEBUG" />
+			<section unless="windows">
+				<compilerflag value="-x" />
+				<compilerflag value="c" />
+				<compilerflag value="-w" />
+				<compilerflag value="-fno-strict-aliasing" />
+				<compilerflag value="-funsigned-char" />
+			</section>
+			<section if="mingw">
+				<compilerflag value="-x" />
+				<compilerflag value="c" />
+				<compilerflag value="-w" />
+				<compilerflag value="-fno-strict-aliasing" />
+				<compilerflag value="-funsigned-char" />
+			</section>
+			<section if="windows" unless="mingw">
+				<compilerflag value="/experimental:c11atomics" />
+				<compilerflag value="/wd4018" />
+				<compilerflag value="/wd4061" />
+				<compilerflag value="/wd4100" />
+				<compilerflag value="/wd4146" />
+				<compilerflag value="/wd4200" />
+				<compilerflag value="/wd4244" />
+				<compilerflag value="/wd4245" />
+				<compilerflag value="/wd4267" />
+				<compilerflag value="/wd4389" />
+				<compilerflag value="/wd4456" />
+				<compilerflag value="/wd4457" />
+				<compilerflag value="/wd4710" />
+				<compilerflag value="/wd4711" />
+				<compilerflag value="/wd4820" />
+				<compilerflag value="/wd4996" />
+				<compilerflag value="/utf-8" />
+			</section>
+			<file name="lib/quickjs/quickjs.c" />
+			<file name="lib/quickjs/libregexp.c" />
+			<file name="lib/quickjs/libunicode.c" />
+			<file name="lib/quickjs/dtoa.c" />
+		</files>
+
+		<files id="hxjavascript" dir="${this_dir}">
+			<compilerflag value="-I${this_dir}/include" />
+			<compilerflag value="-I${this_dir}/lib/quickjs" />
+			<file name="src/HxJavaScript.cpp" />
+		</files>
+
+		<target id="haxe">
+			<files id="quickjs" />
+			<files id="hxjavascript" />
+			<lib name="-lm" if="linux || android" />
+			<lib name="-lpthread" if="linux" />
+		</target>
+	</section>
+</xml>
