@@ -1,0 +1,12 @@
+{
+	"name": "extension-javascript",
+	"url": "https://github.com/MultiSliceCrew/extension-javascript",
+	"license": "MIT",
+	"tags": ["javascript", "js", "scripting", "quickjs", "cpp", "mobile", "modding"],
+	"description": "Run JavaScript scripts (.js) in Haxe games on Windows, macOS, Linux, Android and iOS, with the QuickJS-ng engine compiled into the hxcpp build.",
+	"version": "1.0.0",
+	"classPath": "src",
+	"releasenote": "First release.",
+	"contributors": ["Brenninho123"],
+	"dependencies": {}
+}
